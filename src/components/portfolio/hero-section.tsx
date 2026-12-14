@@ -38,8 +38,7 @@ export function HeroSection() {
           </h1>
 
           <p className="max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            {siteConfig.introduction} Explore shipped work, experiments in
-            progress, and the tools I use to ship reliable software.
+            {siteConfig.introduction}
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">

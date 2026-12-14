@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Cpu } from "lucide-react";
 
+import { MobileNav } from "@/components/layout/mobile-nav";
 import { mainNav, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Main" className="hidden items-center gap-2 sm:flex">
           {mainNav.map((item) => (
             <Link
               key={item.href}
@@ -37,6 +38,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+
+        <MobileNav />
       </div>
     </header>
   );

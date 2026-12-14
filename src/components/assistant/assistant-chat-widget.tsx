@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Sparkles, X } from "lucide-react";
+import { Loader2, MessageCircle, Sparkles, X } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -15,27 +15,32 @@ import { cn } from "@/lib/utils";
 
 export function AssistantChatWidget() {
   const [open, setOpen] = useState(false);
+  const [hintVisible, setHintVisible] = useState(false);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
   const userInteractedRef = useRef(false);
+
+  const openAssistant = useCallback(() => {
+    userInteractedRef.current = true;
+    unlockAudio();
+    setHintVisible(false);
+    setOpen(true);
+    requestAnimationFrame(() => playSoftBell());
+  }, []);
 
   const close = useCallback(() => {
     userInteractedRef.current = true;
     setOpen(false);
   }, []);
 
-  const openAssistant = useCallback(() => {
-    unlockAudio();
-    setOpen(true);
-    requestAnimationFrame(() => playSoftBell());
-  }, []);
-
   const toggle = useCallback(() => {
+    if (open) close();
+    else openAssistant();
+  }, [open, close, openAssistant]);
+
+  const dismissHint = useCallback(() => {
     userInteractedRef.current = true;
-    setOpen((prev) => {
-      if (prev) return false;
-      openAssistant();
-      return true;
-    });
-  }, [openAssistant]);
+    setHintVisible(false);
+  }, []);
 
   useEffect(() => {
     const onInteract = () => unlockAudio();
@@ -49,33 +54,46 @@ export function AssistantChatWidget() {
     };
   }, []);
 
+  // Once per session: open the full panel on large screens, where it only
+  // covers a corner; show a small hint bubble on smaller screens, where the
+  // panel would hide the page. The bell plays either way.
   useEffect(() => {
-    if (sessionStorage.getItem(assistantConfig.autoOpenSessionKey) === "true") {
+    if (sessionStorage.getItem(assistantConfig.introSessionKey) === "true") {
       return;
     }
 
     const timer = window.setTimeout(() => {
       if (userInteractedRef.current) return;
 
-      sessionStorage.setItem(assistantConfig.autoOpenSessionKey, "true");
-      unlockAudio();
-      setOpen(true);
+      sessionStorage.setItem(assistantConfig.introSessionKey, "true");
+      const isLargeScreen = window.matchMedia(
+        `(min-width: ${assistantConfig.autoOpenMinWidthPx}px)`
+      ).matches;
+
+      if (isLargeScreen) {
+        unlockAudio();
+        setOpen(true);
+      } else {
+        setHintVisible(true);
+      }
       requestAnimationFrame(() => playSoftBell());
-    }, assistantConfig.autoOpenDelayMs);
+    }, assistantConfig.introDelayMs);
 
     return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !hintVisible) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
+      if (event.key !== "Escape") return;
+      if (open) close();
+      else dismissHint();
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, close]);
+  }, [open, hintVisible, close, dismissHint]);
 
   const panelStyle = {
     "--assistant-width": `${assistantConfig.panelWidthPx}px`,
@@ -129,15 +147,68 @@ export function AssistantChatWidget() {
             </button>
           </header>
 
-          <iframe
-            src={assistantConfig.embedUrl}
-            title={assistantConfig.title}
-            className="h-[min(var(--assistant-height),calc(100dvh-7rem))] w-full border-0 bg-background"
-            allow="microphone"
-            loading="lazy"
-          />
+          {/* Shorter on phones so the page stays visible behind the chat. */}
+          <div className="relative h-[min(var(--assistant-height),65dvh)] sm:h-[min(var(--assistant-height),calc(100dvh-7rem))]">
+            {!iframeLoaded && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background px-6 text-center">
+                <Loader2
+                  className="size-5 animate-spin text-primary"
+                  aria-hidden
+                />
+                <p className="text-sm text-muted-foreground">
+                  Waking up the assistant… this can take up to a minute on the
+                  first visit.
+                </p>
+              </div>
+            )}
+            <iframe
+              src={assistantConfig.embedUrl}
+              title={assistantConfig.title}
+              className="size-full border-0 bg-background"
+              allow="microphone"
+              loading="lazy"
+              onLoad={() => setIframeLoaded(true)}
+            />
+          </div>
         </div>
       </div>
+
+      {hintVisible && !open && (
+        <div
+          role="status"
+          className="pointer-events-auto relative max-w-[min(18rem,calc(100vw-2rem))] animate-in fade-in slide-in-from-bottom-2 duration-300"
+        >
+          <button
+            type="button"
+            onClick={openAssistant}
+            className={cn(
+              "flex w-full items-start gap-3 rounded-2xl rounded-br-sm border border-primary/30 bg-card/95 py-3 pr-9 pl-3 text-left",
+              "shadow-[0_0_40px_-12px_var(--glow)] backdrop-blur-md transition-colors hover:border-primary/50",
+              "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            )}
+          >
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
+              <Sparkles className="size-4" aria-hidden />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold leading-tight">
+                {assistantConfig.hintTitle}
+              </span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">
+                {assistantConfig.hintSubtitle}
+              </span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={dismissHint}
+            className="absolute top-1.5 right-1.5 inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
+            aria-label="Dismiss hint"
+          >
+            <X className="size-3.5" aria-hidden />
+          </button>
+        </div>
+      )}
 
       <button
         type="button"

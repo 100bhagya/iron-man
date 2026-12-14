@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { LiveDemoLauncher } from "@/components/demo/live-demo-launcher";
 import { siteConfig } from "@/config/site";
 
 const HF_SPACE_URL = "https://saubhagyag-deep-research.hf.space";
@@ -34,15 +35,12 @@ export default function DeepResearchPage() {
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border/60 bg-card/50 shadow-[0_0_40px_-12px_var(--glow-soft)]">
-        <iframe
-          src={HF_SPACE_URL}
-          title="Deep Research Tool"
-          className="h-[min(80vh,900px)] w-full border-0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          loading="lazy"
-        />
-      </div>
+      <LiveDemoLauncher
+        src={HF_SPACE_URL}
+        title="Deep Research Tool"
+        description="Give the agent a topic and watch it search, read, and synthesize sources into a structured research report."
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      />
     </div>
   );
 }
