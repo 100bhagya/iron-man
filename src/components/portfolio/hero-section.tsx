@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -28,13 +28,18 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8 lg:pt-28">
         <div className="max-w-3xl space-y-6">
-          <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-background/50 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
-            <Sparkles className="size-3.5" aria-hidden />
-            Engineering playground · Portfolio
+          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-background/50 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur-sm">
+            <span className="relative flex size-2" aria-hidden>
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+            </span>
+            {siteConfig.availability}
           </p>
 
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            <span className="text-primary text-glow">Designing</span> the Future.
+          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
+            I build backend systems that{" "}
+            <span className="text-primary text-glow">scale</span> — and the AI
+            products on top of them.
           </h1>
 
           <p className="max-w-2xl text-lg text-muted-foreground sm:text-xl">

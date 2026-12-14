@@ -18,7 +18,7 @@ export function SiteHeader() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-semibold tracking-tight">{siteConfig.name}</span>
-            <span className="hidden text-xs text-muted-foreground sm:inline">
+            <span className="hidden text-xs text-muted-foreground md:inline">
               {siteConfig.tagline}
             </span>
           </span>
