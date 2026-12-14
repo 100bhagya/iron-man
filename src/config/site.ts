@@ -13,12 +13,15 @@ export const siteConfig = {
     github: "https://github.com/100bhagya",
     linkedin: "https://linkedin.com/in/saubhagya-gaurav",
     email: "mailto:gauravsaubhagya3@gmail.com",
+    resume: "/Saubhagya-Gaurav-Resume.pdf",
   },
 } as const;
 
 export const mainNav = [
-  { label: "Home", href: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
   { label: "Writing", href: "/#writing" },
   { label: "Deep Research", href: "/deep-research" },
+  { label: "Contact", href: "/#contact" },
 ] as const;

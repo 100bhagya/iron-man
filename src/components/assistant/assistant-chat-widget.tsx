@@ -120,7 +120,7 @@ export function AssistantChatWidget() {
         <div
           className={cn(
             "flex flex-col overflow-hidden rounded-2xl border border-primary/25",
-            "bg-card/95 shadow-[0_0_56px_-12px_var(--glow)] backdrop-blur-md"
+            "bg-card/95 shadow-2xl shadow-black/40 backdrop-blur-md"
           )}
         >
           <header className="flex items-center justify-between gap-2 border-b border-border/60 px-3 py-2.5">
@@ -183,7 +183,7 @@ export function AssistantChatWidget() {
             onClick={openAssistant}
             className={cn(
               "flex w-full items-start gap-3 rounded-2xl rounded-br-sm border border-primary/30 bg-card/95 py-3 pr-9 pl-3 text-left",
-              "shadow-[0_0_40px_-12px_var(--glow)] backdrop-blur-md transition-colors hover:border-primary/50",
+              "shadow-xl shadow-black/30 backdrop-blur-md transition-colors hover:border-primary/50",
               "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             )}
           >
@@ -219,7 +219,7 @@ export function AssistantChatWidget() {
           "pointer-events-auto relative flex size-14 items-center justify-center rounded-full",
           "border border-primary/40 bg-primary text-primary-foreground",
           "shadow-[0_0_32px_-6px_var(--glow)] transition-all",
-          "hover:scale-105 hover:shadow-[0_0_40px_-4px_var(--glow)]",
+          "hover:scale-105",
           "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
           open && "bg-card text-primary hover:bg-card"
         )}

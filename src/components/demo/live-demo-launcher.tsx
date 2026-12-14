@@ -29,7 +29,7 @@ export function LiveDemoLauncher({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card/50 shadow-[0_0_40px_-12px_var(--glow-soft)]">
+    <div className="relative overflow-hidden rounded-xl border border-border/60 bg-card/50">
       {launched ? (
         <>
           {!loaded && (
@@ -51,7 +51,7 @@ export function LiveDemoLauncher({
         </>
       ) : (
         <div className="flex h-[min(60vh,520px)] flex-col items-center justify-center gap-5 bg-[radial-gradient(ellipse_60%_50%_at_50%_40%,var(--glow-soft),transparent)] px-6 text-center">
-          <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary shadow-[0_0_32px_-8px_var(--glow)]">
+          <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
             <Play className="size-6" aria-hidden />
           </span>
           <p className="max-w-md text-muted-foreground">{description}</p>

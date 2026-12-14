@@ -5,6 +5,7 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { siteConfig } from "@/config/site";
 
 import { Analytics } from "@vercel/analytics/next";
+import { ThemeProvider } from "next-themes";
 
 import "./globals.css";
 
@@ -32,11 +33,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}
       >
-        <SiteShell>{children}</SiteShell>
+        <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
+          <SiteShell>{children}</SiteShell>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

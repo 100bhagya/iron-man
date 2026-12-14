@@ -21,7 +21,7 @@ const statusLabels: Record<ProjectStatus, string> = {
 
 const statusStyles: Record<ProjectStatus, string> = {
   shipped: "border-primary/40 bg-primary/10 text-primary",
-  "in-progress": "border-amber-500/30 bg-amber-500/10 text-amber-400",
+  "in-progress": "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
   experiment: "border-muted-foreground/30 bg-muted text-muted-foreground",
 };
 
@@ -33,7 +33,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card
       className={cn(
-        "h-full transition-colors hover:border-primary/30 hover:shadow-[0_0_32px_-12px_var(--glow)]",
+        "h-full transition-shadow hover:ring-primary/40",
         project.featured && "ring-1 ring-primary/20"
       )}
     >
