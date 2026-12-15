@@ -33,10 +33,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}
-      >
+    <html
+      lang="en"
+      // Font variables go on <html>, where `font-sans` is applied.
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>
