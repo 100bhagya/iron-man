@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Illustration for the My Analytics School LMS project card (960×540).
+     Course names and numbers other than "500+ learners" are made up.
+     Render: see design/thumbnails/README.md -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 960px; height: 540px; overflow: hidden;
+    font-family: -apple-system, "Helvetica Neue", sans-serif;
+    background: radial-gradient(ellipse 70% 60% at 50% 45%, oklch(0.25 0.06 195), oklch(0.11 0.015 250) 70%);
+    color: oklch(0.96 0.01 250);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .app {
+    width: 820px; height: 440px; display: flex; overflow: hidden;
+    background: oklch(0.15 0.02 250); border: 1px solid oklch(1 0 0 / 0.1);
+    border-radius: 14px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  }
+  aside { width: 170px; padding: 18px 14px; border-right: 1px solid oklch(1 0 0 / 0.08); background: oklch(0.13 0.02 250); }
+  .logo { font-weight: 800; letter-spacing: 0.04em; margin-bottom: 22px; }
+  .logo span { color: oklch(0.78 0.16 195); }
+  nav div { font-size: 12.5px; color: oklch(0.68 0.02 250); padding: 8px 10px; border-radius: 8px; margin-bottom: 2px; }
+  nav .on { background: oklch(0.78 0.16 195 / 0.12); color: oklch(0.78 0.16 195); }
+  main { flex: 1; padding: 20px 22px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .top h2 { font-size: 17px; }
+  .role { font-size: 11px; color: oklch(0.78 0.16 195); border: 1px solid oklch(0.78 0.16 195 / 0.35); border-radius: 999px; padding: 3px 9px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { border: 1px solid oklch(1 0 0 / 0.08); border-radius: 10px; padding: 12px; background: oklch(0.17 0.02 250); }
+  .stat b { display: block; font-size: 22px; color: oklch(0.78 0.16 195); }
+  .stat span { font-size: 11px; color: oklch(0.68 0.02 250); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; font-weight: 500; color: oklch(0.68 0.02 250); font-size: 11px; padding: 6px 0; }
+  td { padding: 9px 0; border-top: 1px solid oklch(1 0 0 / 0.07); }
+  .bar { width: 130px; height: 6px; border-radius: 3px; background: oklch(1 0 0 / 0.08); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: oklch(0.78 0.16 195); }
+  .muted { color: oklch(0.68 0.02 250); }
+  .label { position: absolute; right: 14px; bottom: 10px; font-size: 11px; color: oklch(0.68 0.02 250 / 0.7); }
+</style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="logo"><span>MAS</span> Learn</div>
+      <nav>
+        <div class="on">Dashboard</div><div>Courses</div><div>Students</div>
+        <div>Instructors</div><div>Assessments</div><div>Settings</div>
+      </nav>
+    </aside>
+    <main>
+      <div class="top"><h2>Dashboard</h2><span class="role">Role: Admin</span></div>
+      <div class="stats">
+        <div class="stat"><b>500+</b><span>Active learners</span></div>
+        <div class="stat"><b>24</b><span>Courses</span></div>
+        <div class="stat"><b>18</b><span>Instructors</span></div>
+      </div>
+      <table>
+        <tr><th>Course</th><th>Instructor</th><th>Learners</th><th>Avg. progress</th></tr>
+        <tr><td>Data Analytics with Python</td><td class="muted">R. Mehta</td><td>142</td><td><div class="bar"><i style="width:72%"></i></div></td></tr>
+        <tr><td>SQL for Analysts</td><td class="muted">A. Iyer</td><td>118</td><td><div class="bar"><i style="width:64%"></i></div></td></tr>
+        <tr><td>Power BI Essentials</td><td class="muted">S. Khan</td><td>96</td><td><div class="bar"><i style="width:81%"></i></div></td></tr>
+        <tr><td>Machine Learning Foundations</td><td class="muted">P. Rao</td><td>87</td><td><div class="bar"><i style="width:47%"></i></div></td></tr>
+      </table>
+    </main>
+  </div>
+  <span class="label">Illustration</span>
+</body>
+</html>

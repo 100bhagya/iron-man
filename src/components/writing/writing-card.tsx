@@ -28,7 +28,7 @@ function formatDate(iso: string) {
 
 export function WritingCard({ post }: WritingCardProps) {
   return (
-    <Card className="flex h-full flex-col transition-colors hover:border-primary/30 hover:shadow-[0_0_32px_-12px_var(--glow)]">
+    <Card className="flex h-full flex-col transition-shadow hover:ring-primary/40">
       <CardHeader className="flex-1">
         <div className="mb-2 flex items-center gap-2">
           <time

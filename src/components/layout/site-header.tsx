@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Cpu } from "lucide-react";
 
+import { MobileNav } from "@/components/layout/mobile-nav";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { profileConfig } from "@/config/profile";
 import { mainNav, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -12,18 +14,21 @@ export function SiteHeader() {
           href="/"
           className="group flex items-center gap-2.5 transition-opacity hover:opacity-90"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary shadow-[0_0_20px_-6px_var(--glow)]">
-            <Cpu className="size-4" aria-hidden />
+          <span
+            aria-hidden
+            className="flex size-9 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-sm font-semibold tracking-tight text-primary"
+          >
+            {profileConfig.initials}
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-semibold tracking-tight">{siteConfig.name}</span>
-            <span className="hidden text-xs text-muted-foreground sm:inline">
+            <span className="hidden text-xs text-muted-foreground md:inline">
               {siteConfig.tagline}
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {mainNav.map((item) => (
             <Link
               key={item.href}
@@ -37,6 +42,11 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

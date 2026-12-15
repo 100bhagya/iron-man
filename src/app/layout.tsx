@@ -5,6 +5,7 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { siteConfig } from "@/config/site";
 
 import { Analytics } from "@vercel/analytics/next";
+import { ThemeProvider } from "next-themes";
 
 import "./globals.css";
 
@@ -20,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: siteConfig.name,
+    default: `${siteConfig.name} · ${siteConfig.role}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -32,11 +33,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}
-      >
-        <SiteShell>{children}</SiteShell>
+    <html
+      lang="en"
+      // Font variables go on <html>, where `font-sans` is applied.
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen antialiased">
+        <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
+          <SiteShell>{children}</SiteShell>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
