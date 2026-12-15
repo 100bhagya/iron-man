@@ -9,7 +9,7 @@ export const profileConfig = {
 
   /** Each string is one paragraph. */
   bio: [
-    "I'm a backend engineer at heart. Over six years I've built distributed systems at Deskera, Expedia and now Hexalog, where I lead the architecture of Pulse ADP, an AI platform that reads customs documents so people don't have to.",
+    "I'm a backend engineer at heart. Over six years I've built distributed systems at Deskera, Expedia and now Hexalog, where I lead the architecture of Pulse ADP, an AI platform that reads business documents so people don't have to.",
     "I see AI as a new layer of the backend, not a separate job: the same pipelines, queues and data models, with LLMs as one more component that needs validation, fallbacks and a human in the loop.",
     "I've also been on the founder side. As co-founder and CTO of My Analytics School, I led a team of 8+ engineers and shipped a product to 500+ learners. Building a company of my own again is the long-term plan.",
   ],

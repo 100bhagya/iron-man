@@ -13,6 +13,8 @@ import { assistantConfig } from "@/config/assistant";
 import { playSoftBell, unlockAudio } from "@/lib/play-soft-bell";
 import { cn } from "@/lib/utils";
 
+const ASK_AI_HASH = "#ask-ai";
+
 export function AssistantChatWidget() {
   const [open, setOpen] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
@@ -53,6 +55,20 @@ export function AssistantChatWidget() {
       window.removeEventListener("scroll", onInteract);
     };
   }, []);
+
+  // Links to "#ask-ai" (e.g. the project card's "Try it now") open the chat.
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash !== ASK_AI_HASH) return;
+      const { pathname, search } = window.location;
+      window.history.replaceState(null, "", pathname + search);
+      openAssistant();
+    };
+
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [openAssistant]);
 
   // Once per session: open the full panel on large screens, where it only
   // covers a corner; show a small hint bubble on smaller screens, where the

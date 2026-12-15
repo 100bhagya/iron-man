@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Illustration for the Pulse ADP project card (960×540). Values are made up.
+     Render: see design/thumbnails/README.md -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 960px; height: 540px; overflow: hidden;
+    font-family: -apple-system, "Helvetica Neue", sans-serif;
+    background: radial-gradient(ellipse 70% 60% at 50% 45%, oklch(0.25 0.06 195), oklch(0.11 0.015 250) 70%);
+    color: oklch(0.96 0.01 250);
+    display: flex; align-items: center; justify-content: center; gap: 28px;
+  }
+  .doc {
+    width: 300px; height: 400px; background: #f4f5f2; color: #2b2f36;
+    border-radius: 6px; padding: 20px 22px; transform: rotate(-3deg);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.5); position: relative; font-size: 10px;
+  }
+  .doc h1 { font-size: 13px; letter-spacing: 0.08em; text-align: center; margin-bottom: 4px; }
+  .doc .sub { text-align: center; color: #777; margin-bottom: 14px; }
+  .row { display: flex; gap: 8px; margin-bottom: 9px; }
+  .cell { flex: 1; border: 1px solid #c9ccc4; padding: 5px 6px; min-height: 34px; }
+  .cell b { display: block; font-size: 7.5px; color: #888; text-transform: uppercase; margin-bottom: 3px; }
+  .hl { outline: 2px solid oklch(0.7 0.15 195); background: oklch(0.92 0.06 195 / 0.6); }
+  .line { height: 5px; background: #d9dbd5; border-radius: 3px; margin: 6px 0; }
+  .stamp {
+    position: absolute; right: 18px; bottom: 22px; border: 2px solid #b5523b; color: #b5523b;
+    font-weight: 700; padding: 4px 8px; transform: rotate(-12deg); font-size: 10px;
+  }
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .chip {
+    font: 600 11px ui-monospace, monospace; color: oklch(0.78 0.16 195);
+    border: 1px solid oklch(0.78 0.16 195 / 0.35); background: oklch(0.78 0.16 195 / 0.1);
+    padding: 5px 10px; border-radius: 8px;
+  }
+  .arrow { color: oklch(0.68 0.02 250); font-size: 18px; line-height: 1; }
+  .panel {
+    width: 340px; background: oklch(0.15 0.02 250); border: 1px solid oklch(1 0 0 / 0.1);
+    border-radius: 14px; padding: 18px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.4);
+  }
+  .panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .panel header strong { font-size: 14px; }
+  .type { font-size: 11px; color: oklch(0.78 0.16 195); border: 1px solid oklch(0.78 0.16 195 / 0.35); border-radius: 999px; padding: 3px 9px; }
+  .field { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid oklch(1 0 0 / 0.07); font-size: 12px; }
+  .field span:first-child { color: oklch(0.68 0.02 250); }
+  .ok { color: oklch(0.75 0.15 155); font-size: 11px; }
+  .review { color: oklch(0.8 0.14 75); font-size: 11px; border: 1px solid oklch(0.8 0.14 75 / 0.4); border-radius: 6px; padding: 1px 6px; }
+  .label { position: absolute; right: 14px; bottom: 10px; font-size: 11px; color: oklch(0.68 0.02 250 / 0.7); }
+</style>
+</head>
+<body>
+  <div class="doc">
+    <h1>HOUSE AIR WAYBILL</h1>
+    <p class="sub">Not negotiable</p>
+    <div class="row"><div class="cell hl"><b>HAWB No.</b>DEL-4821-7730</div><div class="cell"><b>MAWB No.</b>176-55023418</div></div>
+    <div class="row"><div class="cell hl"><b>Shipper</b>Rhein Optics GmbH<div class="line"></div></div></div>
+    <div class="row"><div class="cell hl"><b>Consignee</b>Acme Imports Pvt Ltd<div class="line"></div></div></div>
+    <div class="row"><div class="cell"><b>Airport of departure</b>Frankfurt (FRA)</div><div class="cell"><b>Destination</b>Delhi (DEL)</div></div>
+    <div class="row"><div class="cell hl"><b>Pieces</b>18</div><div class="cell hl"><b>Gross weight</b>412.5 kg</div><div class="cell"><b>Rate class</b>Q</div></div>
+    <div class="line"></div><div class="line" style="width:70%"></div>
+    <div class="stamp">ORIGINAL</div>
+  </div>
+
+  <div class="flow">
+    <div class="chip">classify</div><div class="arrow">↓</div>
+    <div class="chip">extract</div><div class="arrow">↓</div>
+    <div class="chip">validate</div>
+  </div>
+
+  <div class="panel">
+    <header><strong>Extracted fields</strong><span class="type">House air waybill</span></header>
+    <div class="field"><span>HAWB No.</span><span>DEL-4821-7730</span><span class="ok">✓ Confirmed</span></div>
+    <div class="field"><span>Shipper</span><span>Rhein Optics GmbH</span><span class="ok">✓ Confirmed</span></div>
+    <div class="field"><span>Consignee</span><span>Acme Imports Pvt Ltd</span><span class="ok">✓ Confirmed</span></div>
+    <div class="field"><span>Pieces</span><span>18</span><span class="ok">✓ Confirmed</span></div>
+    <div class="field"><span>Gross weight</span><span>412.5 kg</span><span class="review">Needs review</span></div>
+  </div>
+
+  <span class="label">Illustration</span>
+</body>
+</html>

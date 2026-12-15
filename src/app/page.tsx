@@ -13,7 +13,7 @@ import { WritingGrid } from "@/components/writing/writing-grid";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { getProjects } from "@/lib/projects";
+import { getFeaturedProjects, getOtherProjects } from "@/lib/projects";
 import { getLatestWritingPosts } from "@/lib/writing";
 
 function SectionDivider() {
@@ -21,7 +21,6 @@ function SectionDivider() {
 }
 
 export default function HomePage() {
-  const projects = getProjects();
   const latestPosts = getLatestWritingPosts(3);
 
   return (
@@ -35,7 +34,10 @@ export default function HomePage() {
       <SectionDivider />
 
       <Section id="projects" title="Featured work">
-        <ProjectGrid projects={projects} />
+        <ProjectGrid
+          featured={getFeaturedProjects()}
+          other={getOtherProjects()}
+        />
       </Section>
       <SectionDivider />
 

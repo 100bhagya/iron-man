@@ -8,13 +8,21 @@
       "start": "May 2026",
       "end": "Present",
       "highlights": [
-        "Architected Pulse ADP, an AI document-processing platform for Indian customs that extracts data from 10+ document types (air waybills, invoices, packing lists, KYC).",
+        "Architected Pulse ADP, a general-purpose AI document-processing platform that extracts data from any document type and powers client onboarding, KYC processing and customs clearance.",
         "Designed a 7-stage pipeline (ingest → split → classify → extract → validate → human review → delivery) orchestrated with Temporal across Java and Python services on AWS ECS/Fargate.",
-        "Built content-addressed S3 storage with SHA-256 deduplication, Kafka claim-check messaging, and a schema-agnostic PostgreSQL model that onboards new document types without migrations.",
+        "Built content-addressed S3 storage with SHA-256 deduplication and a schema-agnostic PostgreSQL model that onboards new document types without migrations.",
         "Built a human-in-the-loop review system with field-level confirmation, so the platform launched on third-party IDP/LLM providers while collecting labelled data for in-house models.",
         "Led an intern track that delivered extraction schemas for 6 document types, and drove the roadmap from manual SSH deploys to CI/CD; defined the Java/Python backend strategy with the CTO."
       ],
-      "tech": ["Java", "Python", "Temporal", "Kafka", "PostgreSQL", "AWS ECS/Fargate", "S3", "LLMs"]
+      "tech": [
+        "Java",
+        "Python",
+        "Temporal",
+        "PostgreSQL",
+        "AWS ECS/Fargate",
+        "S3",
+        "LLMs"
+      ]
     },
     {
       "id": "expedia",
@@ -30,7 +38,16 @@
         "Externalised internal reporting APIs for partner platforms, with new consumer-friendly data models and a secure public sandbox.",
         "Owned the Cassandra persistence layer of the Consolidated Ad Portal and a shared repository library that standardised data access."
       ],
-      "tech": ["Java", "Spring Boot", "Kafka", "Spark", "Trino", "Hive", "Cassandra", "AWS"]
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "Spark",
+        "Trino",
+        "Hive",
+        "Cassandra",
+        "AWS"
+      ]
     },
     {
       "id": "deskera",
@@ -43,7 +60,11 @@
         "Led the migration of sensitive user data with AES encryption to meet GDPR requirements.",
         "Built microservices for core product components in Spring Boot."
       ],
-      "tech": ["Java", "Spring Boot", "Microservices"]
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "Microservices"
+      ]
     }
   ],
   "ventures": [
@@ -61,7 +82,12 @@
         "Led and mentored a team of 8+ engineers, working with designers to turn Figma prototypes into responsive web apps.",
         "Designed, built and ran the company website."
       ],
-      "tech": ["React", "Spring Boot", "PostgreSQL", "AWS"]
+      "tech": [
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "AWS"
+      ]
     }
   ]
 }

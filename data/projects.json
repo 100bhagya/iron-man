@@ -1,37 +1,224 @@
 [
   {
+    "id": "pulse-adp",
+    "title": "Pulse ADP",
+    "context": "Hexalog · Work",
+    "description": "A general-purpose AI document-processing platform that turns any type of document into validated, structured data, used at Hexalog for client onboarding, KYC and customs clearance.",
+    "highlights": [
+      "7-stage pipeline orchestrated with Temporal across Java and Python services",
+      "Human-in-the-loop review that collects labelled data for in-house models",
+      "New document types onboard without database migrations"
+    ],
+    "tags": [
+      "Java",
+      "Python",
+      "Temporal",
+      "PostgreSQL",
+      "AWS",
+      "LLMs"
+    ],
+    "links": {},
+    "architecture": [
+      {
+        "name": "Ingest",
+        "detail": "Store each upload once, addressed by its SHA-256 hash"
+      },
+      {
+        "name": "Split",
+        "detail": "Break multi-document files into individual documents"
+      },
+      {
+        "name": "Classify",
+        "detail": "Identify the document type"
+      },
+      {
+        "name": "Extract",
+        "detail": "Pull fields using the schema for that type"
+      },
+      {
+        "name": "Validate",
+        "detail": "Check fields against business rules"
+      },
+      {
+        "name": "Human review",
+        "detail": "Confirm fields that don't meet auto-confirm criteria"
+      },
+      {
+        "name": "Delivery",
+        "detail": "Hand validated data to downstream systems"
+      }
+    ],
+    "image": "/projects/pulse-adp.jpg",
+    "featured": true,
+    "status": "shipped",
+    "caseStudy": {
+      "problem": [
+        "Businesses run on documents: KYC documents when onboarding a client, commercial invoices and packing lists, air waybills for customs clearance. Each type has its own layout, they arrive as PDFs and scans, and a single wrong field can stall an onboarding or hold up a shipment.",
+        "Pulse ADP reads any of these documents and delivers validated, structured data. It had to work for any document type, onboard new types quickly, and be trustworthy enough for regulated workflows like KYC and customs, while the extraction itself relied on third-party IDP and LLM providers."
+      ],
+      "decisions": [
+        {
+          "title": "Temporal for orchestration",
+          "detail": "The pipeline spans Java and Python services on AWS ECS/Fargate and includes a human step that can take hours. Temporal gives every document a durable workflow with retries and state, instead of hand-rolled queues and status tables."
+        },
+        {
+          "title": "Content-addressed storage",
+          "detail": "Files live in S3 under their SHA-256 hash, so the same document uploaded twice is stored and processed once."
+        },
+        {
+          "title": "Schema-agnostic data model",
+          "detail": "Extracted fields are stored in an entity-attribute-value model in PostgreSQL, so onboarding a new document type means adding a schema, not running a migration."
+        },
+        {
+          "title": "Launch on vendors, build towards in-house",
+          "detail": "Field-level confirmation tracking and auto-confirm criteria let the platform launch on third-party IDP/LLM providers safely, while every human confirmation becomes labelled training data for in-house models."
+        }
+      ],
+      "leadership": [
+        "Led a parallel intern track that delivered extraction schemas for 6 high-priority document types.",
+        "Ran an engineering maturity assessment across infrastructure, delivery and organisation, producing the roadmap from manual SSH deploys to CI/CD.",
+        "Defined the Java/Python backend language strategy with the CTO."
+      ]
+    }
+  },
+  {
     "id": "deep-research",
     "title": "Deep Research",
-    "description": "An agent driven research tool for finding the best piece of information, papers and articles on any given topic.",
-    "tags": ["Python", "OpenAI", "Gradio"],
-    "href": "https://github.com/100bhagya/deep-research",
+    "context": "Side project",
+    "description": "A multi-agent research assistant that plans web searches, runs them in parallel, and writes a structured markdown report on any topic.",
+    "highlights": [
+      "Planner, search, writer and email agents built on the OpenAI Agents SDK",
+      "Searches run concurrently with asyncio; progress streams to the UI",
+      "Auto-deploys from GitHub to Hugging Face Spaces via GitHub Actions"
+    ],
+    "tags": [
+      "Python",
+      "OpenAI Agents SDK",
+      "Gradio",
+      "GitHub Actions"
+    ],
+    "links": {
+      "demo": "/deep-research",
+      "code": "https://github.com/100bhagya/deep-research"
+    },
+    "architecture": [
+      {
+        "name": "Planner",
+        "detail": "Turns the topic into 5 typed web searches"
+      },
+      {
+        "name": "Search ×5",
+        "detail": "Agents run the searches in parallel"
+      },
+      {
+        "name": "Writer",
+        "detail": "Synthesises a structured markdown report"
+      },
+      {
+        "name": "Email",
+        "detail": "Optionally sends the report via SendGrid"
+      }
+    ],
+    "image": "/projects/deep-research.jpg",
     "featured": true,
     "status": "shipped"
   },
   {
-    "id": "ai-resume",
-    "title": "AI Resume",
-    "description": "An intelligent, conversational interface designed to provide real-time, context-aware insights into my professional background.",
-    "tags": ["Python", "RAG", "HuggingFace"],
-    "href": "https://github.com/100bhagya/ai-assistant",
+    "id": "ai-career-assistant",
+    "title": "AI Career Assistant",
+    "context": "Side project · Running on this site",
+    "description": "A chat assistant that answers questions about my career in my voice. It's the chat button in the corner of this page.",
+    "highlights": [
+      "Grounded in my LinkedIn profile and a written career summary",
+      "OpenAI tool calling captures interested visitors' contact details",
+      "Logs questions it couldn't answer and notifies me by push notification"
+    ],
+    "tags": [
+      "Python",
+      "OpenAI",
+      "Tool calling",
+      "Gradio"
+    ],
+    "links": {
+      "demo": "#ask-ai",
+      "code": "https://github.com/100bhagya/ai-assistant"
+    },
+    "architecture": [
+      {
+        "name": "Context",
+        "detail": "LinkedIn profile and career summary in the prompt"
+      },
+      {
+        "name": "Chat",
+        "detail": "OpenAI model answers in my voice"
+      },
+      {
+        "name": "Tools",
+        "detail": "Captures contact details, logs unanswered questions"
+      },
+      {
+        "name": "Notify",
+        "detail": "Push notification to my phone via Pushover"
+      }
+    ],
+    "image": "/projects/ai-career-assistant.jpg",
     "featured": true,
     "status": "shipped"
   },
   {
-    "id": "lms-dashboard",
-    "title": "Learning Management System",
-    "description": "A full stack learning management system dashboard for managing courses, students, and instructors.",
-    "tags": ["React", "Spring Boot", "PostgreSQL"],
-    "href": "https://github.com/100bhagya/mas-dashboard-backend",
-    "featured": false,
-    "status": "in-progress"
+    "id": "mas-lms",
+    "title": "My Analytics School LMS",
+    "context": "My Analytics School · Venture",
+    "description": "The full-stack learning management system I built as co-founder & CTO, for managing courses, students and instructors.",
+    "highlights": [
+      "Scaled to 500+ active users",
+      "JWT authentication with role-based access control",
+      "Deployed on AWS with Elastic Beanstalk, Amplify and RDS"
+    ],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "React",
+      "AWS"
+    ],
+    "links": {
+      "code": "https://github.com/100bhagya/mas-dashboard-backend"
+    },
+    "architecture": [
+      {
+        "name": "React app",
+        "detail": "Course, student and instructor dashboards on AWS Amplify"
+      },
+      {
+        "name": "Spring Boot API",
+        "detail": "JWT auth and role-based access on Elastic Beanstalk"
+      },
+      {
+        "name": "PostgreSQL",
+        "detail": "Course and user data on AWS RDS"
+      }
+    ],
+    "image": "/projects/mas-lms.jpg",
+    "featured": true,
+    "status": "shipped"
   },
   {
     "id": "application-tracker",
     "title": "Application Tracker",
-    "description": "A full stack application that helps keep track of your job application.",
-    "tags": ["Typescript"],
-    "href": "https://github.com/100bhagya/application-tracker",
+    "context": "Side project",
+    "description": "A local-first job application tracker built with Next.js and SQLite, self-hostable with Docker.",
+    "highlights": [],
+    "tags": [
+      "TypeScript",
+      "Next.js",
+      "SQLite",
+      "Docker"
+    ],
+    "links": {
+      "code": "https://github.com/100bhagya/application-tracker"
+    },
+    "architecture": [],
     "featured": false,
     "status": "experiment"
   }
